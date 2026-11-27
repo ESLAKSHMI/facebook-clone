@@ -1,0 +1,276 @@
+:root{
+    --side-gap: clamp(30px, 10vw  ,200px);
+}
+.header{
+    background: #3b5998;
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between ;
+    align-items: center;
+    /*padding: 10px clamp(30px, 10vw  ,200px); clamp is used to keep the
+    gap between left and right section. 
+    padding : 10px; (top, bottom , left, right = 10)
+    padding: 10px 20px ; (top & bottom - 10 , left & right - 20)
+    padding: 10px 30px 20px; (top - 10, botton - 20 and left and right - 30)
+    if 4 values it is for top, right, bottom and left
+    clamp( min, preferred, max )
+    10vw - 10% of viewport width */
+    padding: 10px var(--side-gap);
+    
+}
+html, body{
+    overflow-x: hidden; /*removing horizontal scroll bar*/
+    width: 100%;
+    margin: 0;
+    font-family: helvetica Neue, helvetica, arial, sans-serif;
+}
+.logo{
+    flex: 1;
+}
+.logo-text{
+    color: #fff;
+    text-decoration: none;
+    font-size: 35px;
+    font-weight: bold;
+    font-family: helvetica Neue, helvetica, arial, sans-serif;
+
+}
+.login{
+    flex : 1;
+    /* padding-top: 10px; padding-left: 170px; gave margin to the content box instead*/ 
+    
+}
+*{
+    box-sizing: border-box;
+}
+.login-label{
+    color: #ffff;
+    font-size: 12px;
+}
+.login-input{
+    outline: none;
+}
+.login-controls{
+    margin-left: auto;
+}
+.Logbutton{
+    background : #4267b2;
+    color : #ffff;
+    border-color: #29487d;
+    font-weight: 570;
+    cursor: pointer;
+
+}
+
+/* change the color of the button while hovering we style it differently :Action*/
+
+.Logbutton:hover{
+    background-color: #29487d;
+}
+.left-section{
+    flex: 1.1;
+}
+.right-section{
+    flex: 0.9;
+}
+.para{
+    font-size: 21px;
+    font-weight:bold;
+}
+.image{
+    margin-left: 10px;
+    width: 100%; /*image can occupy the available width of its parent*/
+    max-width: 600px; /*the image can max grow to 600px */
+    height: auto; /*maintains the original aspect ratio.*/
+}
+.main-body{
+    background: linear-gradient(180deg, #ffffff 10%, #D3D8E8 60%);
+    width: 100%;
+    min-height: 550px;
+    height: auto; /* Your form may need more than 550px of height on smaller screens. A fixed height can cause the background section to end before its content. */
+    display: flex;
+    gap: 30px;
+    /*padding: 25px clamp(30px, 10vw, 200px) ;*/
+    padding: 25px var(--side-gap);
+
+}
+.signup, .signupl{
+    outline: none;
+    height: 30px;
+    /*to curve the borders*/
+    border-radius: 4px;
+    border: 1px solid #bdc7d8 ;
+    font-size: 14px;
+    padding-left: 8px;
+    
+}
+.signupl{
+    display: block;
+    width : 410px;
+    max-width: 100%;
+    margin-bottom: 16px;
+}
+.signup{
+    width: 200px;
+}
+.signup:focus , .signupl:focus {
+    outline: none;
+    border: 1px solid #95afdd ;
+}
+.qn{
+    width: 15px;
+}
+.select{
+    height: 27px;
+    border:  1px solid #bdc7d8;
+    border-radius: 4px;
+    width: 60px;
+    padding-left: 3px;
+    background: linear-gradient(180deg, #ffffff 10%, #e8e8e8 100%) ;
+
+}
+.signupbtn{
+    background-color: green;
+    width: 200px;
+    height: 27px;
+    border-radius: 4px;
+    border: 1px solid #000;
+    color : #fff;
+    font-weight: 600;
+    font-size : 14px;
+}
+.signupbtn:hover{
+    background-color: rgb(10, 96, 10);
+}
+.terms{
+    font-size: 12px;
+}
+
+.network {
+    mix-blend-mode : multiply;
+}
+.footer{
+    margin : 40px auto 0; 
+    max-width: 1000px;
+    width: calc(100% - 40px);
+}
+.footer a{
+    text-decoration: none;
+    color : #29487d;
+    font-size: 13px;
+    font-weight: 550;
+    margin-right: 15px;
+    white-space: nowrap;
+}
+.copy{
+    color: rgb(91, 89, 89)
+}
+.lang{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+    flex-wrap : wrap;
+    /*8px 15px gives 8px vertical spacing and 15px horizontal spacing between links*/
+    gap: 8px 15px;
+
+}
+/*inorder to keep the individual lang links from breaking into multiple lines ie., Portugués(Brasil) should in a line */
+.lang a{
+    white-space: nowrap;
+    display: inline-block;
+    flex : 0  0 auto; /* prevents links from shrinking*/
+}
+.plus{
+    object-fit: contain;
+    width : 30px;
+    height: 30px;
+    border-color: #4267b2;
+}
+.final{
+    font-size: 13px;
+}
+.hlabel{
+    font-weight: 600;
+    color: grey;
+}
+.name-row{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+.name-row .signup{
+    flex : 1;
+    min-width: 0;
+    width: auto;
+}
+.right-section form{
+    max-width: 410px;
+}
+@media screen and (max-width : 900px){
+    .image {
+        width: 100%; /*makes the map fill its half instead of shrinking to a tiny size.*/
+        max-width: 100%;
+    }
+    .right-section{
+        flex: 1;/*When you apply flex: 1 to multiple sibling elements, they divide the container's space into identical sizes—even if one element contains much more text than the others.*/
+        min-width: 0; /* allows the input to shrink below its default size */
+    }
+    .left-section{
+        flex: 1;
+        min-width: 0;
+    } 
+    .main-body{
+        gap: 20px;
+        padding: 20px 45px;
+    }
+}
+
+
+@media screen and (max-width: 700px) {
+
+    /* Header */
+    .header {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .logo {
+        text-align: center;
+    }
+
+    .login {
+        width: 100%;
+    }
+
+    .login-controls {
+        width: auto; /* let the table be only as wide as its content if width is set to 100% it fills the whole row so there is no leftover space to split and centering or positioning is difficult */
+        table-layout: fixed; /*table-layout: fixed or auto */
+        margin: 0 auto; /* left and right margins share the leftover space equally by browser*/
+        
+    }
+
+    .login-input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Main body */
+    .main-body {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .left-section,
+    .right-section {
+        width: 100%;
+        flex: none;
+    }
+
+    .image {
+        width: 100%;
+        max-width: 100%;
+    }
+}
